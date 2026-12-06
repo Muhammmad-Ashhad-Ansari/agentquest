@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "kind": "hypothesis",
+    "text": "Muddy garden-style loam footprints suggest Gardener Gradient may have been involved.",
+    "source": "Forensic swab",
+    "confidence": 0.4,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-15T20:25:11"
+  },
+  {
+    "id": 2,
+    "kind": "clue",
+    "text": "The theft occurred between 13:00 and 13:30.",
+    "source": "Cafeteria CCTV",
+    "confidence": 0.95,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-15T20:25:31"
+  },
+  {
+    "id": 3,
+    "kind": "suspect_status",
+    "text": "Prof. Pixel ruled out: earliest possible arrival at 13:55 is after theft window end 13:30.",
+    "source": "Class camera + QR attendance",
+    "confidence": 0.95,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-15T20:27:02"
+  },
+  {
+    "id": 4,
+    "kind": "suspect_status",
+    "text": "Chef Tensor ruled out: earliest possible arrival at 13:37 is after theft window end 13:30.",
+    "source": "Steam-room camera + travel time",
+    "confidence": 0.95,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-15T20:29:22"
+  },
+  {
+    "id": 5,
+    "kind": "suspect_status",
+    "text": "Janitor Epoch ruled out: earliest possible arrival at 13:34 is after theft window end 13:30.",
+    "source": "Floor-robot camera + travel_time",
+    "confidence": 0.95,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-15T20:31:32"
+  }
+]

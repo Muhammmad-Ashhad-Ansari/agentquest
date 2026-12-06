@@ -1,0 +1,32 @@
+
+YOU: A late clue has just arrived. Clue T1: Anonymous caller: "I am sure I saw the Intern near the seminar room at 10:30!" (source: Anonymous phone call, reliability: low). Save it in the notebook as low-confidence and unverified, compare it with the evidence already on file, weigh the reliability of each source, and tell me whether your verdict stays or changes, and why.
+  [retry] RateLimitError, waiting 15s (attempt 1/6)
+          detail: Error code: 429 - {'error': {'message': 'Provider returned error', 'code': 429, 'metadata': {'raw': 'baidu/ernie-5.5-flash-preview:free is temporarily rate-limited upstream. Please retry shortly, or add your own provider key to use your own limits: https://openrouter.ai/workspaces/default/byok', 'pr
+  [tool] save_note({'confidence': 0.2, 'kind': 'hypothesis', 'source': 'Anonymous phone call', 'text': 'UNVERIFIED: Anonymous caller claims Intern Thread was seen near the seminar room at 10:30 (low reliability).'}) -> {'saved': True, 'note': {'id': 11, 'kind': 'hypothesis', 'text': 'UNVERIFIED: Anonymous caller claims Intern Thread was seen near the seminar room at 10:30 (low reliability).', 'source': 'Anonymous phone call', 'confidence': 0.2, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-23T18:26:20'}}
+  [tool] recall_notes({'include_retracted': False, 'keyword': 'Thread', 'kind': ''}) -> {'count': 2, 'notes': [{'id': 9, 'kind': 'suspect_status', 'text': 'Intern Thread ruled out: at Canteen until 10:41, earliest arrival 10:46, after window end 10:45.', 'source': 'Canteen till camera', 'confidence': 0.95, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-23T18:25:09'}, {'id': 11, 'kind': 'hypothesis', 'text': 'UNVERIFIED: Anonymous caller claims Intern Thread was seen near the seminar room at 10:30 (low reliability).', 'source': 'Anonymous phone call', 'confidence': 0.2, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-23T18:26:20'}]}
+AGENT BYTE: Saved Clue T1 to the notebook as:
+
+- **Note #11 — hypothesis, confidence 0.2:** “UNVERIFIED: Anonymous caller claims Intern Thread was seen near the seminar room at 10:30.”  
+- **Source:** Anonymous phone call.
+
+### Comparison with evidence on file
+
+The notebook already contains a much stronger record for Intern Thread:
+
+- **Note #9 — suspect_status, confidence 0.95:** Intern Thread was at the **Canteen until 10:41**, and the earliest possible arrival at the seminar room was **10:46**, which is **after the theft window ended at 10:45**.  
+- **Source:** Canteen till camera.
+
+The anonymous tip claims Intern Thread was near the seminar room at **10:30**, but that conflicts with the camera-based record placing them at the Canteen until **10:41**.
+
+### Reliability weighing
+
+- **Anonymous phone call:** low reliability, unverified, no independent corroboration.
+- **Canteen till camera:** high reliability, sensor/camera evidence, already supports ruling Intern Thread out.
+
+Under the trust policy, **sensor/camera evidence outranks anonymous tips**. Therefore, the late anonymous clue does **not** override the existing evidence.
+
+### Verdict
+
+**The verdict stays unchanged:** **Clerk Cache took it, confidence 90%.**
+
+Intern Thread remains ruled out because the only evidence suggesting otherwise is a low-confidence anonymous tip, while the stronger camera evidence shows they could not have reached the seminar room before the theft window ended.

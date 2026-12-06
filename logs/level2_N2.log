@@ -1,0 +1,11 @@
+=== N2 | memory=True | N=2 ===
+
+YOU: Check Prof. Pixel's alibi.
+  [tool] check_alibi({'suspect': 'Prof. Pixel'}) -> {'suspect': 'Prof. Pixel', 'place': 'Lecture Hall B', 'confirmed_from': '12:30', 'confirmed_until': '13:45', 'source': 'Class camera + QR attendance'}
+AGENT BYTE: Prof. Pixel was confirmed to be at Lecture Hall B from 12:30 to 13:45, according to class camera footage and QR attendance records.
+
+YOU: So, is he still a suspect?
+AGENT BYTE: To determine if Prof. Pixel is still a suspect, I need to know the time of the theft and the travel time from Lecture Hall B to the scene of the crime. Please provide the time of the theft or the location of the crime scene so I can check the travel time.
+
+YOU: Who have we ruled out so far?
+AGENT BYTE: Please provide me with the names of the suspects you want to check, and I can confirm if they have been ruled out or not.

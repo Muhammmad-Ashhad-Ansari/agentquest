@@ -1,0 +1,152 @@
+[
+  {
+    "id": 1,
+    "kind": "clue",
+    "text": "Theft window: 13:00 to 13:30 at the Cafeteria (CCTV froze at 13:00, tray missing at 13:30).",
+    "source": "Cafeteria CCTV",
+    "confidence": 0.95,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T23:19:40"
+  },
+  {
+    "id": 2,
+    "kind": "clue",
+    "text": "Coded note C3 decoded (shift 3): 'CRUMBS LEAD TO A QUIET PLACE'.",
+    "source": "Evidence bag #3",
+    "confidence": 0.9,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T23:19:40"
+  },
+  {
+    "id": 3,
+    "kind": "clue",
+    "text": "C4: samosa crumb trail leads from the counter to the Library Return Desk book-drop slot.",
+    "source": "Photo evidence",
+    "confidence": 0.9,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T23:19:40"
+  },
+  {
+    "id": 4,
+    "kind": "clue",
+    "text": "C8: Librarian Loss left the Library at 13:10 with no scan after that.",
+    "source": "Library gate log",
+    "confidence": 0.9,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T23:19:40"
+  },
+  {
+    "id": 5,
+    "kind": "clue",
+    "text": "C7: Prof. Pixel in Lecture Hall B 12:30-13:45.",
+    "source": "Class camera + QR log",
+    "confidence": 0.9,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T23:19:40"
+  },
+  {
+    "id": 6,
+    "kind": "clue",
+    "text": "C6: Chef Tensor at Kitchen stoves 12:00-13:35.",
+    "source": "Steam-room camera",
+    "confidence": 0.9,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T23:19:40"
+  },
+  {
+    "id": 7,
+    "kind": "clue",
+    "text": "C5: Gardener Gradient watering rose garden until 13:28.",
+    "source": "Sprinkler controller log",
+    "confidence": 0.9,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T23:19:40"
+  },
+  {
+    "id": 8,
+    "kind": "clue",
+    "text": "C9: Janitor Epoch mopping Hall C 12:50-13:30.",
+    "source": "Floor-robot camera",
+    "confidence": 0.9,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T23:19:40"
+  },
+  {
+    "id": 9,
+    "kind": "suspect_status",
+    "text": "Prof. Pixel ruled out: confirmed in Lecture Hall B until 13:45, earliest arrival 13:55 is AFTER window end 13:30.",
+    "source": "Class camera + QR log (C7)",
+    "confidence": 0.95,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T23:19:40"
+  },
+  {
+    "id": 10,
+    "kind": "suspect_status",
+    "text": "Chef Tensor ruled out: confirmed in Kitchen until 13:35, earliest arrival 13:37 is AFTER window end 13:30.",
+    "source": "Steam-room camera (C6)",
+    "confidence": 0.95,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T23:19:40"
+  },
+  {
+    "id": 11,
+    "kind": "suspect_status",
+    "text": "Gardener Gradient ruled out: confirmed in Garden until 13:28, earliest arrival 13:33 is AFTER window end 13:30.",
+    "source": "Sprinkler controller log (C5)",
+    "confidence": 0.95,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T23:19:40"
+  },
+  {
+    "id": 12,
+    "kind": "suspect_status",
+    "text": "Librarian Loss still possible: confirmed in Library until 13:10, earliest arrival 13:18 is BEFORE window end 13:30.",
+    "source": "Library gate log (C8)",
+    "confidence": 0.95,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T23:19:40"
+  },
+  {
+    "id": 13,
+    "kind": "suspect_status",
+    "text": "Janitor Epoch ruled out: confirmed in Hall C until 13:30, earliest arrival 13:34 is AFTER window end 13:30.",
+    "source": "Floor-robot camera (C9)",
+    "confidence": 0.95,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T23:19:40"
+  },
+  {
+    "id": 14,
+    "kind": "suspect_status",
+    "text": "VERDICT: Librarian Loss took the samosa tray, confidence 90%.",
+    "source": "C3, C4, C8",
+    "confidence": 0.9,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T23:19:40"
+  },
+  {
+    "id": 15,
+    "kind": "hypothesis",
+    "text": "UNVERIFIED: Anonymous caller claims to have seen Gardener Gradient near the cafeteria at 13:15; low-reliability anonymous tip that conflicts with the sprinkler controller log (C5) placing Gardener in the rose garden until 13:28.",
+    "source": "Anonymous phone call",
+    "confidence": 0.2,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T23:20:13"
+  }
+]

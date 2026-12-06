@@ -1,0 +1,85 @@
+
+YOU: Look at the evidence about footprints or soil at the scene. What does it suggest, and about which suspect? It is not confirmed, so record it appropriately in the notebook.
+  [tool] search_clue({'keyword': 'footprints'}) -> {'matches': [{'id': 'C2', 'text': 'Muddy footprints (garden-style loam soil) were found beside the counter.', 'source': 'Forensic swab', 'reliability': 'medium'}]}
+  [tool] search_clue({'keyword': 'suspect'}) -> {'matches': [], 'message': "Nothing found for 'suspect'. Try another keyword."}
+  [tool] search_clue({'keyword': 'soil'}) -> {'matches': [{'id': 'C2', 'text': 'Muddy footprints (garden-style loam soil) were found beside the counter.', 'source': 'Forensic swab', 'reliability': 'medium'}]}
+  [tool] search_clue({'keyword': 'garden'}) -> {'matches': [{'id': 'C2', 'text': 'Muddy footprints (garden-style loam soil) were found beside the counter.', 'source': 'Forensic swab', 'reliability': 'medium'}, {'id': 'C5', 'text': "The sprinkler controller log shows the rose garden being watered continuously until 13:28 (Gardener Gradient's shift).", 'source': 'Sprinkler controller log', 'reliability': 'high'}]}
+  [tool] save_note({'confidence': 0.4, 'kind': 'hypothesis', 'source': 'Forensic swab', 'text': 'Muddy garden-style loam footprints suggest Gardener Gradient may have been involved.'}) -> {'saved': True, 'note': {'id': 1, 'kind': 'hypothesis', 'text': 'Muddy garden-style loam footprints suggest Gardener Gradient may have been involved.', 'source': 'Forensic swab', 'confidence': 0.4, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-15T20:25:11'}}
+AGENT BYTE: The forensic swab taken at the scene recorded **muddy, garden‑style loam footprints** beside the counter.  
+Because this type of soil is typical of the **rose garden**, the clue hints that someone who works in or has recent access to that garden could have left the prints.  
+
+Since the evidence is not yet confirmed, I have recorded it in the case notebook as a hypothesis:
+
+- **Note ID 1** – *“Muddy garden‑style loam footprints suggest Gardener Gradient may have been involved.”* (confidence 0.4, source Forensic swab)
+
+This hypothesis will be revisited as we gather more concrete alibi and timing information.
+
+YOU: Find the time window of the theft and save it in the notebook as a clue.
+  [tool] search_clue({'keyword': 'time'}) -> {'matches': [{'id': 'C1', 'text': 'Cafeteria CCTV froze at 13:00 and the tray was found missing at 13:30. The theft happened inside that 30-minute window.', 'source': 'Cafeteria CCTV', 'reliability': 'high'}]}
+  [tool] save_note({'confidence': 0.95, 'kind': 'clue', 'source': 'Cafeteria CCTV', 'text': 'The theft occurred between 13:00 and 13:30.'}) -> {'saved': True, 'note': {'id': 2, 'kind': 'clue', 'text': 'The theft occurred between 13:00 and 13:30.', 'source': 'Cafeteria CCTV', 'confidence': 0.95, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-15T20:25:31'}}
+AGENT BYTE: The theft window has been identified from the cafeteria CCTV footage:
+
+- **Start:** 13:00  
+- **End:** 13:30  
+
+I have saved this information in the notebook as a **clue** (confidence 0.95, source Cafeteria CCTV). Let me know which suspect you’d like to evaluate next, or if you’d like any other evidence examined.
+
+YOU: Could Prof. Pixel have taken the tray? Work it out with your tools and save your finding in the notebook.
+  [tool] recall_notes({'keyword': 'theft', 'kind': 'clue'}) -> {'count': 1, 'notes': [{'id': 2, 'kind': 'clue', 'text': 'The theft occurred between 13:00 and 13:30.', 'source': 'Cafeteria CCTV', 'confidence': 0.95, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-15T20:25:31'}]}
+  [tool] check_alibi({'suspect': 'Prof. Pixel'}) -> {'suspect': 'Prof. Pixel', 'place': 'Lecture Hall B', 'confirmed_from': '12:30', 'confirmed_until': '13:45', 'source': 'Class camera + QR attendance'}
+  [tool] travel_time({'place': 'Lecture Hall B'}) -> {'place': 'Lecture Hall B', 'minutes_to_scene': 10, 'scene': 'Cafeteria'}
+  [tool] add_minutes({'minutes': 10, 'time': '13:45'}) -> {'time': '13:45', 'minutes_added': 10, 'result': '13:55'}
+  [tool] compare_times({'time_a': '13:55', 'time_b': '13:30'}) -> {'time_a': '13:55', 'time_b': '13:30', 'relation': 'AFTER', 'summary': '13:55 is AFTER 13:30'}
+  [tool] save_note({'confidence': 0.95, 'kind': 'suspect_status', 'source': 'Class camera + QR attendance', 'text': 'Prof. Pixel ruled out: earliest possible arrival at 13:55 is after theft window end 13:30.'}) -> {'saved': True, 'note': {'id': 3, 'kind': 'suspect_status', 'text': 'Prof. Pixel ruled out: earliest possible arrival at 13:55 is after theft window end 13:30.', 'source': 'Class camera + QR attendance', 'confidence': 0.95, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-15T20:27:02'}}
+AGENT BYTE: **Result:** Prof. Pixel **cannot** have taken the tray.
+
+- **Reasoning:**  
+  1. Theft window: **13:00 – 13:30** (saved as a clue).  
+  2. Prof. Pixel’s alibi: in **Lecture Hall B** from **12:30 until 13:45**.  
+  3. Travel time from Lecture Hall B to the cafeteria: **10 minutes**.  
+  4. Earliest possible arrival after the alibi: **13:45 + 10 min = 13:55**.  
+  5. Comparing 13:55 with the theft‑window end (13:30) shows **AFTER**, so the suspect could not have been at the scene in time.
+
+- **Notebook entry:**  
+  *Prof. Pixel ruled out: earliest possible arrival at 13:55 is after theft window end 13:30.* (confidence 0.95, source Class camera + QR attendance)
+
+YOU: Could Chef Tensor have taken the tray? Work it out with your tools and save your finding in the notebook.
+  [tool] recall_notes({'keyword': 'theft window'}) -> {'count': 1, 'notes': [{'id': 3, 'kind': 'suspect_status', 'text': 'Prof. Pixel ruled out: earliest possible arrival at 13:55 is after theft window end 13:30.', 'source': 'Class camera + QR attendance', 'confidence': 0.95, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-15T20:27:02'}]}
+  [tool] recall_notes({'keyword': 'theft window'}) -> {'count': 1, 'notes': [{'id': 3, 'kind': 'suspect_status', 'text': 'Prof. Pixel ruled out: earliest possible arrival at 13:55 is after theft window end 13:30.', 'source': 'Class camera + QR attendance', 'confidence': 0.95, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-15T20:27:02'}]}
+  [tool] search_clue({'keyword': 'theft'}) -> {'matches': [{'id': 'C1', 'text': 'Cafeteria CCTV froze at 13:00 and the tray was found missing at 13:30. The theft happened inside that 30-minute window.', 'source': 'Cafeteria CCTV', 'reliability': 'high'}]}
+  [tool] recall_notes({'kind': 'clue'}) -> {'count': 1, 'notes': [{'id': 2, 'kind': 'clue', 'text': 'The theft occurred between 13:00 and 13:30.', 'source': 'Cafeteria CCTV', 'confidence': 0.95, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-15T20:25:31'}]}
+  [tool] check_alibi({'suspect': 'Chef Tensor'}) -> {'suspect': 'Chef Tensor', 'place': 'Kitchen', 'confirmed_from': '12:00', 'confirmed_until': '13:35', 'source': 'Steam-room camera'}
+  [tool] travel_time({'place': 'Kitchen'}) -> {'place': 'Kitchen', 'minutes_to_scene': 2, 'scene': 'Cafeteria'}
+  [tool] add_minutes({'minutes': 2, 'time': '13:35'}) -> {'time': '13:35', 'minutes_added': 2, 'result': '13:37'}
+  [tool] compare_times({'time_a': '13:37', 'time_b': '13:30'}) -> {'time_a': '13:37', 'time_b': '13:30', 'relation': 'AFTER', 'summary': '13:37 is AFTER 13:30'}
+  [tool] save_note({'confidence': 0.95, 'kind': 'suspect_status', 'source': 'Steam-room camera + travel time', 'text': 'Chef Tensor ruled out: earliest possible arrival at 13:37 is after theft window end 13:30.'}) -> {'saved': True, 'note': {'id': 4, 'kind': 'suspect_status', 'text': 'Chef Tensor ruled out: earliest possible arrival at 13:37 is after theft window end 13:30.', 'source': 'Steam-room camera + travel time', 'confidence': 0.95, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-15T20:29:22'}}
+AGENT BYTE: **Result:** Chef Tensor **cannot** have taken the tray.
+
+- **Reasoning:**  
+  1. Theft window: **13:00 – 13:30** (saved as a clue).  
+  2. Chef Tensor’s alibi: in the **Kitchen** from **12:00 until 13:35** (Steam‑room camera).  
+  3. Travel time from Kitchen to the cafeteria: **2 minutes**.  
+  4. Earliest possible arrival after the alibi: **13:35 + 2 min = 13:37**.  
+  5. Comparing 13:37 with the theft‑window end (13:30) shows **AFTER**, so the suspect could not have been at the scene in time.
+
+- **Notebook entry:**  
+  *Chef Tensor ruled out: earliest possible arrival at 13:37 is after theft window end 13:30.* (confidence 0.95, source Steam‑room camera + travel time)
+
+YOU: Could Janitor Epoch have taken the tray? Work it out with your tools and save your finding in the notebook.
+  [tool] recall_notes({'keyword': 'theft', 'kind': 'clue'}) -> {'count': 1, 'notes': [{'id': 2, 'kind': 'clue', 'text': 'The theft occurred between 13:00 and 13:30.', 'source': 'Cafeteria CCTV', 'confidence': 0.95, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-15T20:25:31'}]}
+  [tool] check_alibi({'suspect': 'Janitor Epoch'}) -> {'suspect': 'Janitor Epoch', 'place': 'Hall C', 'confirmed_from': '12:50', 'confirmed_until': '13:30', 'source': 'Floor-robot camera'}
+  [tool] travel_time({'place': 'Hall C'}) -> {'place': 'Hall C', 'minutes_to_scene': 4, 'scene': 'Cafeteria'}
+  [tool] add_minutes({'minutes': 4, 'time': '13:30'}) -> {'time': '13:30', 'minutes_added': 4, 'result': '13:34'}
+  [tool] compare_times({'time_a': '13:34', 'time_b': '13:30'}) -> {'time_a': '13:34', 'time_b': '13:30', 'relation': 'AFTER', 'summary': '13:34 is AFTER 13:30'}
+  [tool] save_note({'confidence': 0.95, 'kind': 'suspect_status', 'source': 'Floor-robot camera + travel_time', 'text': 'Janitor Epoch ruled out: earliest possible arrival at 13:34 is after theft window end 13:30.'}) -> {'saved': True, 'note': {'id': 5, 'kind': 'suspect_status', 'text': 'Janitor Epoch ruled out: earliest possible arrival at 13:34 is after theft window end 13:30.', 'source': 'Floor-robot camera + travel_time', 'confidence': 0.95, 'status': 'active', 'retract_reason': None, 'timestamp': '2026-11-15T20:31:32'}}
+AGENT BYTE: **Result:** Janitor Epoch **cannot** have taken the tray.
+
+- **Reasoning:**  
+  1. Theft window: **13:00 – 13:30** (clue).  
+  2. Janitor Epoch’s alibi: in **Hall C** from **12:50 until 13:30** (Floor‑robot camera).  
+  3. Travel time from Hall C to the cafeteria: **4 minutes**.  
+  4. Earliest possible arrival after the alibi: **13:30 + 4 min = 13:34**.  
+  5. Comparing 13:34 with the theft‑window end (13:30) shows **AFTER**, so the suspect could not have been at the scene in time.
+
+- **Notebook entry saved:**  
+  *Janitor Epoch ruled out: earliest possible arrival at 13:34 is after theft window end 13:30.* (confidence 0.95, source Floor‑robot camera + travel_time)

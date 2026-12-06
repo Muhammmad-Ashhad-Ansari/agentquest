@@ -1,0 +1,12 @@
+=== N6 | memory=True | N=6 ===
+
+YOU: Check Prof. Pixel's alibi.
+  [tool] check_alibi({'suspect': 'Prof. Pixel'}) -> {'suspect': 'Prof. Pixel', 'place': 'Lecture Hall B', 'confirmed_from': '12:30', 'confirmed_until': '13:45', 'source': 'Class camera + QR attendance'}
+AGENT BYTE: Prof. Pixel was confirmed to be at Lecture Hall B from 12:30 to 13:45, according to class camera footage and QR attendance records.
+
+YOU: So, is he still a suspect?
+AGENT BYTE: To determine if Prof. Pixel could still be a suspect, I need to check the travel time from Lecture Hall B to the scene of the crime. Please provide the name of the crime scene location.
+
+YOU: Who have we ruled out so far?
+  [tool] search_clue({'keyword': 'ruled out'}) -> {'matches': [], 'message': "Nothing found for 'ruled out'. Try another keyword."}
+AGENT BYTE: It seems there are no specific clues in the case file indicating who has been ruled out as suspects. If you have any other keywords or specific suspects in mind, please let me know, and I can search for more information.

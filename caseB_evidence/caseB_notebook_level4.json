@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "kind": "clue",
+    "text": "Theft window: 10:15 to 10:45 (CCTV froze at 10:15, remote found missing at 10:45).",
+    "source": "Seminar Room CCTV",
+    "confidence": 0.95,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T18:25:09"
+  },
+  {
+    "id": 2,
+    "kind": "clue",
+    "text": "Decoded note (Caesar shift 7): 'THE REMOTE IS IN THE FILE ROOM'.",
+    "source": "Evidence bag #7",
+    "confidence": 0.95,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T18:25:09"
+  },
+  {
+    "id": 3,
+    "kind": "clue",
+    "text": "Blue marker dots lead from the projector cart to the Admin Office filing-room door (C4).",
+    "source": "Photo evidence",
+    "confidence": 0.9,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T18:25:09"
+  },
+  {
+    "id": 4,
+    "kind": "clue",
+    "text": "White chalk-dust footprints beside the projector cart (C2).",
+    "source": "Forensic swab",
+    "confidence": 0.9,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T18:25:09"
+  },
+  {
+    "id": 5,
+    "kind": "suspect_status",
+    "text": "Dr. Kernel ruled out: in Lab 4 until 11:00, earliest arrival 11:03, after window end 10:45.",
+    "source": "Lab door camera + exam sign-in",
+    "confidence": 0.95,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T18:25:09"
+  },
+  {
+    "id": 6,
+    "kind": "suspect_status",
+    "text": "Tutor Bit ruled out: in Server Room until 10:50, earliest arrival 10:59, after window end 10:45.",
+    "source": "Server-room access log",
+    "confidence": 0.95,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T18:25:09"
+  },
+  {
+    "id": 7,
+    "kind": "suspect_status",
+    "text": "Guard Firewall ruled out: at Gate until 10:42, earliest arrival 10:49, after window end 10:45.",
+    "source": "Gate turnstile camera",
+    "confidence": 0.95,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T18:25:09"
+  },
+  {
+    "id": 8,
+    "kind": "suspect_status",
+    "text": "Clerk Cache still possible: last confirmed in Admin Office until 10:22, earliest arrival 10:28, before window end 10:45.",
+    "source": "Admin printer login log",
+    "confidence": 0.95,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T18:25:09"
+  },
+  {
+    "id": 9,
+    "kind": "suspect_status",
+    "text": "Intern Thread ruled out: at Canteen until 10:41, earliest arrival 10:46, after window end 10:45.",
+    "source": "Canteen till camera",
+    "confidence": 0.95,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T18:25:09"
+  },
+  {
+    "id": 10,
+    "kind": "suspect_status",
+    "text": "VERDICT: Clerk Cache took it, confidence 90%.",
+    "source": "Case analysis",
+    "confidence": 0.9,
+    "status": "active",
+    "retract_reason": null,
+    "timestamp": "2026-11-23T18:25:09"
+  }
+]

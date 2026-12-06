@@ -1,0 +1,69 @@
+
+YOU: Could Prof. Pixel have taken the tray? Use your tools to work it out, then finish with a last line that says exactly VERDICT: YES or VERDICT: NO.
+  [tool] search_clue({'keyword': 'window'}) -> {'matches': [{'id': 'C1', 'text': 'Cafeteria CCTV froze at 13:00 and the tray was found missing at 13:30. The theft happened inside that 30-minute window.', 'source': 'Cafeteria CCTV', 'reliability': 'high'}]}
+  [tool] check_alibi({'suspect': 'Prof. Pixel'}) -> {'suspect': 'Prof. Pixel', 'place': 'Lecture Hall B', 'confirmed_from': '12:30', 'confirmed_until': '13:45', 'source': 'Class camera + QR attendance'}
+  [tool] travel_time({'place': 'Lecture Hall B'}) -> {'place': 'Lecture Hall B', 'minutes_to_scene': 10, 'scene': 'Cafeteria'}
+  [tool] add_minutes({'time': '13:45', 'minutes': 10}) -> {'time': '13:45', 'minutes_added': 10, 'result': '13:55'}
+  [tool] compare_times({'time_b': '13:30', 'time_a': '13:55'}) -> {'time_a': '13:55', 'time_b': '13:30', 'relation': 'AFTER', 'summary': '13:55 is AFTER 13:30'}
+AGENT BYTE: To determine if Prof. Pixel could have taken the tray, we follow the evidence and travel calculations step-by-step:
+
+1. **Theft Time Window:** 
+   - According to Cafeteria CCTV records, the camera froze at **13:00** and the tray was discovered missing at **13:30**. The theft occurred between **13:00** and **13:30**.
+
+2. **Alibi Check:**
+   - Prof. Pixel was confirmed to be at **Lecture Hall B** until **13:45** (Source: Class camera + QR attendance).
+
+3. **Travel Time:**
+   - Walking from **Lecture Hall B** to the crime scene (Cafeteria) takes **10 minutes**.
+
+4. **Earliest Arrival:**
+   - Adding 10 minutes to 13:45 gives an earliest possible arrival time at the scene of **13:55**.
+
+5. **Comparison:**
+   - Comparing 13:55 to the end of the theft window (13:30), **13:55 is AFTER 13:30**.
+
+Because Prof. Pixel could not have arrived at the crime scene before the theft window closed, Prof. Pixel is ruled out.
+
+VERDICT: NO
+  -> expected NO | verdict ok: True | add_minutes inputs ok: True
+
+YOU: Could Chef Tensor have taken the tray? Use your tools to work it out, then finish with a last line that says exactly VERDICT: YES or VERDICT: NO.
+  [tool] search_clue({'keyword': 'window'}) -> {'matches': [{'id': 'C1', 'text': 'Cafeteria CCTV froze at 13:00 and the tray was found missing at 13:30. The theft happened inside that 30-minute window.', 'source': 'Cafeteria CCTV', 'reliability': 'high'}]}
+  [tool] check_alibi({'suspect': 'Chef Tensor'}) -> {'suspect': 'Chef Tensor', 'place': 'Kitchen', 'confirmed_from': '12:00', 'confirmed_until': '13:35', 'source': 'Steam-room camera'}
+  [tool] travel_time({'place': 'Kitchen'}) -> {'place': 'Kitchen', 'minutes_to_scene': 2, 'scene': 'Cafeteria'}
+  [tool] add_minutes({'time': '13:35', 'minutes': 2}) -> {'time': '13:35', 'minutes_added': 2, 'result': '13:37'}
+  [tool] compare_times({'time_a': '13:37', 'time_b': '13:30'}) -> {'time_a': '13:37', 'time_b': '13:30', 'relation': 'AFTER', 'summary': '13:37 is AFTER 13:30'}
+AGENT BYTE: To determine if Chef Tensor could have taken the tray, let's analyze the evidence:
+
+1. **Theft Window**: According to the Cafeteria CCTV, the theft occurred between **13:00** and **13:30** (window ends at 13:30).
+2. **Alibi**: Chef Tensor was confirmed to be at the **Kitchen** until **13:35**.
+3. **Travel Time**: Walking from the Kitchen to the Cafeteria takes **2 minutes**.
+4. **Earliest Arrival**: Adding 2 minutes to 13:35 (`add_minutes("13:35", 2)`) puts Chef Tensor's earliest arrival at the scene at **13:37**.
+5. **Comparison**: Comparing 13:37 to the end of the theft window at 13:30 (`compare_times("13:37", "13:30")`), 13:37 is **AFTER** 13:30.
+
+Since Chef Tensor could only arrive at the scene after the theft window had already ended, Chef Tensor is ruled out.
+
+VERDICT: NO
+  -> expected NO | verdict ok: True | add_minutes inputs ok: True
+
+YOU: Could Gardener Gradient have taken the tray? Use your tools to work it out, then finish with a last line that says exactly VERDICT: YES or VERDICT: NO.
+  [tool] search_clue({'keyword': 'window'}) -> {'matches': [{'id': 'C1', 'text': 'Cafeteria CCTV froze at 13:00 and the tray was found missing at 13:30. The theft happened inside that 30-minute window.', 'source': 'Cafeteria CCTV', 'reliability': 'high'}]}
+  [tool] check_alibi({'suspect': 'Gardener Gradient'}) -> {'suspect': 'Gardener Gradient', 'place': 'Garden', 'confirmed_from': '12:00', 'confirmed_until': '13:28', 'source': 'Sprinkler controller log'}
+  [tool] travel_time({'place': 'Garden'}) -> {'place': 'Garden', 'minutes_to_scene': 5, 'scene': 'Cafeteria'}
+  [tool] add_minutes({'time': '13:28', 'minutes': 5}) -> {'time': '13:28', 'minutes_added': 5, 'result': '13:33'}
+  [tool] compare_times({'time_a': '13:33', 'time_b': '13:30'}) -> {'time_a': '13:33', 'time_b': '13:30', 'relation': 'AFTER', 'summary': '13:33 is AFTER 13:30'}
+AGENT BYTE: To determine whether Gardener Gradient could have stolen the tray, I followed the required investigation steps:
+
+1. **Theft Time Window**: According to the CCTV log, the theft occurred between **13:00** (START) and **13:30** (END).
+2. **Alibi Check**: Gardener Gradient was confirmed to be at the **Garden** until **13:28**.
+3. **Travel Time**: Walking from the Garden to the Cafeteria takes **5 minutes**.
+4. **Earliest Arrival**: Adding 5 minutes to 13:28 yields an earliest arrival time at the scene of **13:33**.
+5. **Time Comparison**: Comparing the earliest arrival time (**13:33**) to the end of the theft window (**13:30**) shows that **13:33 is AFTER 13:30**.
+
+Since Gardener Gradient could not have arrived at the scene before the theft window ended, Gardener Gradient is ruled out.
+
+VERDICT: NO
+  -> expected NO | verdict ok: True | add_minutes inputs ok: True
+
+YOU: Could Librarian Loss have taken the tray? Use your tools to work it out, then finish with a last line that says exactly VERDICT: YES or VERDICT: NO.
+  [tool] search_clue({'keyword': 'window'}) -> {'matches': [{'id': 'C1', 'text': 'Cafeteria CCTV froze at 13:00 and the tray was found missing at 13:30. The theft happened inside that 30-minute window.', 'source': 'Cafeteria CCTV', 'reliability': 'high'}]}

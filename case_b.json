@@ -1,0 +1,170 @@
+{
+  "case_title": "The Case of the Missing Projector Remote",
+  "scene": "Seminar Room",
+  "suspects": [
+    "Dr. Kernel",
+    "Tutor Bit",
+    "Guard Firewall",
+    "Clerk Cache",
+    "Intern Thread"
+  ],
+  "travel_minutes_to_scene": {
+    "Lab 4": 3,
+    "Server Room": 9,
+    "Gate": 7,
+    "Admin Office": 6,
+    "Canteen": 5
+  },
+  "alibis": {
+    "Dr. Kernel": {
+      "place": "Lab 4",
+      "confirmed_from": "09:50",
+      "confirmed_until": "11:00",
+      "source": "Lab door camera + exam sign-in"
+    },
+    "Tutor Bit": {
+      "place": "Server Room",
+      "confirmed_from": "10:00",
+      "confirmed_until": "10:50",
+      "source": "Server-room access log"
+    },
+    "Guard Firewall": {
+      "place": "Gate",
+      "confirmed_from": "09:30",
+      "confirmed_until": "10:42",
+      "source": "Gate turnstile camera"
+    },
+    "Clerk Cache": {
+      "place": "Admin Office",
+      "confirmed_from": "09:40",
+      "confirmed_until": "10:22",
+      "source": "Admin printer login log"
+    },
+    "Intern Thread": {
+      "place": "Canteen",
+      "confirmed_from": "10:05",
+      "confirmed_until": "10:41",
+      "source": "Canteen till camera"
+    }
+  },
+  "clues": [
+    {
+      "id": "C1",
+      "keywords": [
+        "cctv",
+        "camera",
+        "time",
+        "window"
+      ],
+      "text": "Seminar Room CCTV froze at 10:15 and the remote was found missing at 10:45. The theft happened inside that 30-minute window.",
+      "source": "Seminar Room CCTV",
+      "reliability": "high"
+    },
+    {
+      "id": "C2",
+      "keywords": [
+        "chalk",
+        "dust",
+        "footprints"
+      ],
+      "text": "White chalk-dust footprints were found beside the projector cart.",
+      "source": "Forensic swab",
+      "reliability": "medium"
+    },
+    {
+      "id": "C3",
+      "keywords": [
+        "note",
+        "message",
+        "paper",
+        "cipher"
+      ],
+      "text": "A crumpled note was found behind the screen. It looks like a Caesar cipher with shift 7: AOL YLTVAL PZ PU AOL MPSL YVVT",
+      "source": "Evidence bag #7",
+      "reliability": "high"
+    },
+    {
+      "id": "C4",
+      "keywords": [
+        "ink",
+        "marker",
+        "trail",
+        "dots"
+      ],
+      "text": "A trail of blue marker dots leads from the projector cart to the Admin Office filing-room door.",
+      "source": "Photo evidence",
+      "reliability": "high"
+    },
+    {
+      "id": "C5",
+      "keywords": [
+        "lab",
+        "door",
+        "sign-in",
+        "doctor"
+      ],
+      "text": "The lab door camera and exam sign-in place Dr. Kernel in Lab 4 from 09:50 to 11:00.",
+      "source": "Lab door camera + exam sign-in",
+      "reliability": "high"
+    },
+    {
+      "id": "C6",
+      "keywords": [
+        "server",
+        "access",
+        "log",
+        "tutor"
+      ],
+      "text": "The server-room access log shows Tutor Bit inside from 10:00 to 10:50.",
+      "source": "Server-room access log",
+      "reliability": "high"
+    },
+    {
+      "id": "C7",
+      "keywords": [
+        "turnstile",
+        "gate",
+        "guard"
+      ],
+      "text": "The gate turnstile camera shows Guard Firewall at the gate from 09:30 to 10:42.",
+      "source": "Gate turnstile camera",
+      "reliability": "high"
+    },
+    {
+      "id": "C8",
+      "keywords": [
+        "printer",
+        "login",
+        "clerk",
+        "office"
+      ],
+      "text": "The admin printer log shows Clerk Cache's last login at 10:22. There is no activity after that.",
+      "source": "Admin printer login log",
+      "reliability": "high"
+    },
+    {
+      "id": "C9",
+      "keywords": [
+        "canteen",
+        "till",
+        "intern"
+      ],
+      "text": "The canteen till camera shows Intern Thread serving at the counter from 10:05 to 10:41.",
+      "source": "Canteen till camera",
+      "reliability": "high"
+    }
+  ],
+  "late_clues": [
+    {
+      "id": "T1",
+      "keywords": [
+        "tip",
+        "anonymous",
+        "rumour"
+      ],
+      "text": "Anonymous caller: \"I am sure I saw the Intern near the seminar room at 10:30!\"",
+      "source": "Anonymous phone call",
+      "reliability": "low"
+    }
+  ]
+}

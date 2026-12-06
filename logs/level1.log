@@ -1,0 +1,10 @@
+
+YOU: What does the secret note say?
+  [tool] search_clue({'keyword': 'note'}) -> {'matches': [{'id': 'C3', 'text': 'A folded note was found under the tray stand. It looks like a Caesar cipher with shift 3: FUXPEV OHDG WR D TXLHW SODFH', 'source': 'Evidence bag #3', 'reliability': 'high'}]}
+  [tool] decode_message({'text': 'FUXPEV OHDG WR D TXLHW SODFH', 'shift': 3}) -> {'decoded': 'CRUMBS LEAD TO A QUIET PLACE', 'shift_used': 3}
+AGENT BYTE: The secret note says: "CRUMBS LEAD TO A QUIET PLACE."
+
+YOU: What is a Caesar cipher?
+AGENT BYTE: A Caesar cipher is a type of substitution cipher in which each letter in the plaintext is 'shifted' a certain number of places down or up the alphabet. For example, with a shift of 1, A would be replaced by B, B would become C, and so on. If the shift moves past Z, it wraps around to the beginning of the alphabet. It is named after Julius Caesar, who reportedly used this encryption technique to communicate with his generals.
+
+YOU: Could Prof. Pixel have taken the tray?
